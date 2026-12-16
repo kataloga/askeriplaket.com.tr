@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARMA ASKERİ PLAKET | askeriplaket.com.tr</title>
+  <meta name="description" content="Karma Askeri Plaket - Özel tasarım askeri plaket, şilt ve kurumsal takdim ürünleri. WhatsApp kataloğumuzu hemen inceleyin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090b0f;
+      --brand-red: #dc2626;
+      --brand-red-hover: #b91c1c;
+      --brand-red-glow: rgba(220, 38, 38, 0.45);
+      --text-light: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --glass-bg: rgba(12, 15, 22, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tam Ekran Video Arka Plan */
+    .video-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #1c1917 0%, #090b0f 75%);
+    }
+
+    .video-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.68) contrast(1.08);
+    }
+
+    /* Patlama ve parlama anlarında okunurluğu koruyan vinyet katmanı */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at center, rgba(9, 11, 15, 0.35) 0%, rgba(9, 11, 15, 0.85) 100%),
+        linear-gradient(180deg, rgba(9, 11, 15, 0.55) 0%, rgba(9, 11, 15, 0.35) 50%, rgba(9, 11, 15, 0.8) 100%);
+      pointer-events: none;
+    }
+
+    /* Ana Merkez Alan */
+    .main-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* Cam Efektli Merkez Kart */
+    .showcase-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 2.75rem 2rem;
+      border-radius: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: cardFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Şeffaf Zeminli Logo Alanı */
+    .logo-container {
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .domain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+      margin-bottom: 1.1rem;
+    }
+
+    .domain-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-red);
+      box-shadow: 0 0 10px var(--brand-red);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 390px;
+      margin-bottom: 2rem;
+    }
+
+    /* Kırmızı WhatsApp Katalog Butonu */
+    .catalog-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.05rem 1.75rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 12px 30px -6px var(--brand-red-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      cursor: pointer;
+    }
+
+    .catalog-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 38px -6px rgba(220, 38, 38, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      filter: brightness(1.06);
+    }
+
+    .catalog-btn:active {
+      transform: translateY(0);
+    }
+
+    .catalog-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 1.35rem;
+      font-size: 0.78rem;
+      color: rgba(212, 212, 216, 0.65);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 480px) {
+      .showcase-card {
+        padding: 2.2rem 1.4rem;
+        border-radius: 20px;
+      }
+      .logo-container {
+        max-width: 270px;
+      }
+      .subtitle {
+        font-size: 0.92rem;
+      }
+      .catalog-btn {
+        padding: 0.95rem 1.25rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tam Ekran Arka Plan Videosu -->
+  <div class="video-bg-wrapper">
+    <video id="bgVideo" class="video-bg" autoplay loop muted playsinline>
+      <source src="bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-overlay"></div>
+
+  <!-- Tek Ekran Vitrin -->
+  <main class="main-stage">
+    <section class="showcase-card" aria-label="Karma Askeri Plaket Katalog">
+      
+      <!-- Şeffaf Arka Planlı Logo -->
+      <div class="logo-container" id="logoContainer">
+        <!-- Gömülü Kristal Netlikte Vektörel Logo -->
+        <svg class="logo-svg" viewBox="0 0 680 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KARMA ASKERİ PLAKET">
+          <!-- KARMA (Parlak Beyaz/Gümüş Geometrik Kesim) -->
+          <g fill="#F4F4F5">
+            <!-- K -->
+            <path d="M128 16H145V44L178 16H199L163 47L201 82H179L145 50V82H128V16Z"/>
+            <!-- A -->
+            <path d="M234 16H257L287 82H242L236 66H263L246 31L221 82H203L234 16Z"/>
+            <!-- R -->
+            <path d="M294 16H337C353 16 363 25 363 39C363 52 354 61 340 62L354 82H334L314 50H341C346 50 349 46 349 39C349 33 346 29 340 29H294V16ZM294 50H310V82H294V50Z"/>
+            <!-- M -->
+            <path d="M370 16H394L413 62L432 16H456V82H440V33L420 82H406L386 33V82H370V16Z"/>
+            <!-- A -->
+            <path d="M490 16H513L543 82H498L492 66H519L502 31L477 82H459L490 16Z"/>
+          </g>
+          <!-- ASKERİ PLAKET (Kurumsal Kırmızı İtalik) -->
+          <text x="340" y="152" text-anchor="middle" fill="#DC2626" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="60" letter-spacing="2">ASKERİ PLAKET</text>
+        </svg>
+      </div>
+
+      <div class="domain-badge">
+        <span class="domain-dot"></span>
+        <span id="brandDomainText">askeriplaket.com.tr</span>
+      </div>
+
+      <p class="subtitle">
+        Özel tasarım askeri plaket, şilt, kristal ödül ve kurumsal takdim ürünlerimizi doğrudan güncel WhatsApp kataloğumuzdan inceleyebilirsiniz.
+      </p>
+
+      <a id="catalogBtn" href="https://wa.me/c/905011332727" target="_blank" rel="noopener noreferrer" class="catalog-btn">
+        <!-- WhatsApp İkonu -->
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.329 4.988L2 22l5.182-1.359a9.927 9.927 0 0 0 4.849 1.266h.004c5.515 0 9.968-4.453 9.968-9.969A9.914 9.914 0 0 0 19.083 4.92 9.908 9.908 0 0 0 12.031 2zm5.822 14.287c-.245.691-1.425 1.321-1.976 1.404-.504.076-1.142.108-1.843-.115-.425-.135-.971-.316-1.671-.618-2.941-1.27-4.861-4.234-5.008-4.43-.147-.196-1.196-1.591-1.196-3.035 0-1.444.756-2.154 1.025-2.448.269-.294.587-.367.783-.367.196 0 .391.002.562.01.18.009.422-.068.66.504.245.588.832 2.032.905 2.179.073.147.122.318.024.514-.098.196-.147.318-.294.49-.147.171-.309.382-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.634 2.033 1.123 1.001 2.069 1.311 2.363 1.458.294.147.465.122.636-.073.171-.196.734-.857.93-1.151.196-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.49.22.562.343.073.122.073.71-.172 1.401z"/>
+        </svg>
+        <span>WHATSAPP KATALOĞUNU İNCELE</span>
+      </a>
+
+      <p class="footer-note">Hızlı Sipariş &bull; Özel İsim ve Birlik Baskısı &bull; Türkiye Geneli Gönderim</p>
+    </section>
+  </main>
+
+  <script>
+    // Tek Yerden Yönetim Ayarları
+    const SITE_CONFIG = {
+      WHATSAPP_CATALOG_URL: "https://wa.me/c/905011332727",
+      BRAND_DOMAIN: "askeriplaket.com.tr",
+      CUSTOM_LOGO_FILE: "" // İstersen şeffaf arka planlı kendi dosyanın adını ("logo.png" gibi) yazabilirsin
+    };
+
+    document.getElementById("catalogBtn").href = SITE_CONFIG.WHATSAPP_CATALOG_URL;
+    document.getElementById("brandDomainText").textContent = SITE_CONFIG.BRAND_DOMAIN;
+
+    // Özel logo dosyası tanımlanırsa otomatik yükler, hata olursa gömülü vektörü korur
+    if (SITE_CONFIG.CUSTOM_LOGO_FILE) {
+      const container = document.getElementById("logoContainer");
+      const img = new Image();
+      img.src = SITE_CONFIG.CUSTOM_LOGO_FILE;
+      img.alt = "KARMA ASKERİ PLAKET";
+      img.onload = () => {
+        container.innerHTML = "";
+        container.appendChild(img);
+      };
+    }
+
+    // Video yüklenmezse siyah ekran yerine şık arka planın görünmesini sağlar
+    const bgVideo = document.getElementById("bgVideo");
+    bgVideo.addEventListener("error", () => {
+      bgVideo.style.display = "none";
+    });
+  </script>
+</body>
+</html>
